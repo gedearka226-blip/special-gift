@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Rada My Love🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#6d0f1f;
+    --maroon-dark:#4a0914;
+    --maroon-light:#8c1c2f;
+    --white:#ffffff;
+    --soft:rgba(255,255,255,.75);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--maroon);
+    color:var(--white);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  h1,h2,h3{font-family:'Playfair Display',serif}
+  section{
+    min-height:100vh;min-height:100dvh;
+    padding:80px 24px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;position:relative;
+  }
+  .alt{background:var(--maroon-dark)}
+  .container{max-width:900px;width:100%}
+
+  /* HERO */
+  #hero{background:radial-gradient(circle at 50% 30%,var(--maroon-light),var(--maroon) 60%,var(--maroon-dark))}
+  .tag{letter-spacing:.35em;text-transform:uppercase;font-size:.75rem;color:var(--soft);margin-bottom:18px}
+  #hero h1{font-size:clamp(2.6rem,10vw,5.5rem);font-weight:800;line-height:1.1}
+  #hero h1 em{display:block;font-style:italic;font-weight:500}
+  .line{width:80px;height:2px;background:var(--white);margin:28px auto}
+  #heroSub{max-width:480px;color:var(--soft);font-weight:300}
+  .btn{
+    display:inline-block;margin-top:36px;padding:14px 34px;border:1.5px solid var(--white);
+    color:var(--white);background:transparent;border-radius:50px;font:500 .95rem 'Poppins',sans-serif;
+    cursor:pointer;text-decoration:none;transition:.3s;
+  }
+  .btn:hover{background:var(--white);color:var(--maroon)}
+  .scroll-hint{position:absolute;bottom:24px;font-size:.75rem;letter-spacing:.2em;color:var(--soft);animation:bob 2s infinite}
+  @keyframes bob{50%{transform:translateY(8px)}}
+
+  /* MESSAGE */
+  h2{font-size:clamp(1.8rem,6vw,3rem);margin-bottom:24px}
+  .letter{
+    background:var(--white);color:var(--maroon-dark);padding:36px 28px;border-radius:6px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:left;font-weight:300;font-size:1.02rem;
+  }
+  .letter p{margin-bottom:14px;white-space:pre-line}
+  .letter .sign{font-family:'Playfair Display',serif;font-style:italic;font-size:1.3rem;text-align:right;margin:0;color:var(--maroon)}
+
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:20px}
+  .photo{
+    background:var(--white);padding:10px 10px 44px;border-radius:4px;position:relative;
+    box-shadow:0 14px 30px rgba(0,0,0,.4);transition:.4s;
+  }
+  .photo:nth-child(odd){transform:rotate(-2deg)}
+  .photo:nth-child(even){transform:rotate(2deg)}
+  .photo:hover{transform:rotate(0) scale(1.03)}
+  .photo .frame{
+    aspect-ratio:4/5;background:#f1dfe2;overflow:hidden;display:flex;align-items:center;justify-content:center;
+    color:var(--maroon);font-size:.85rem;cursor:pointer;
+  }
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo .cap{position:absolute;bottom:12px;left:0;right:0;color:var(--maroon-dark);font-family:'Playfair Display',serif;font-style:italic;font-size:.95rem}
+
+  /* REASONS */
+  .reasons{display:grid;gap:16px;margin-top:10px}
+  .reason{
+    border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:20px 22px;text-align:left;
+    opacity:0;transform:translateY(30px);transition:.7s;
+  }
+  .reason.show{opacity:1;transform:none}
+  .reason b{font-family:'Playfair Display',serif;font-size:1.2rem;display:block}
+  .reason span{color:var(--soft);font-weight:300;font-size:.95rem}
+
+  /* PROPOSAL */
+  #proposal{background:radial-gradient(circle at 50% 50%,var(--maroon-light),var(--maroon-dark))}
+  #proposal h2{font-size:clamp(2rem,7vw,3.6rem)}
+  .answers{display:flex;gap:18px;justify-content:center;align-items:center;margin-top:36px;flex-wrap:wrap;min-height:90px}
+  .yes{background:var(--white);color:var(--maroon);border:none;border-radius:50px;padding:14px 40px;font:600 1.05rem 'Poppins',sans-serif;cursor:pointer;transition:.25s;transform-origin:center}
+  .yes:hover{box-shadow:0 0 0 6px rgba(255,255,255,.25)}
+  .no{background:transparent;color:var(--white);border:1.5px solid var(--white);border-radius:50px;padding:14px 40px;font:500 1.05rem 'Poppins',sans-serif;cursor:pointer;transition:.25s}
+  .no:active{transform:scale(.94)}
+  #noMsg{margin-top:22px;min-height:1.8em;font-style:italic;color:var(--soft)}
+  #result{display:none}
+  #result h2{margin-bottom:12px}
+
+  /* FLOATING HEARTS */
+  .heart{position:fixed;bottom:-30px;pointer-events:none;z-index:50;animation:floatUp linear forwards}
+  @keyframes floatUp{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+
+  footer{padding:24px;text-align:center;font-size:.75rem;color:var(--soft);background:var(--maroon-dark)}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <p class="tag" id="heroTag"></p>
+  <h1 id="heroTitle"></h1>
+  <div class="line"></div>
+  <p id="heroSub"></p>
+  <a href="#message" class="btn" id="openBtn"></a>
+  <div class="scroll-hint">SCROLL ↓</div>
+</section>
+
+<!-- MESSAGE -->
+<section id="message" class="alt">
+  <div class="container">
+    <h2 id="msgTitle"></h2>
+    <div class="letter" id="letter"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="memories">
+  <div class="container">
+    <h2 id="galTitle"></h2>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section id="reasonsSec" class="alt">
+  <div class="container">
+    <h2 id="reasonTitle"></h2>
+    <div class="reasons" id="reasons"></div>
+  </div>
+</section>
+
+<!-- PROPOSAL -->
+<section id="proposal">
+  <div class="container" id="ask">
+    <p class="tag" id="askTag"></p>
+    <h2 id="askTitle"></h2>
+    <p id="askSub" style="color:var(--soft)"></p>
+    <div class="answers" id="answers">
+      <button class="yes" id="yesBtn"></button>
+      <button class="no" id="noBtn"></button>
+    </div>
+    <p id="noMsg"></p>
+  </div>
+  <div class="container" id="result">
+    <h2 id="yesTitle"></h2>
+    <p id="yesSub" style="color:var(--soft)"></p>
+  </div>
+</section>
+
+<footer id="footer"></footer>
+
+<input type="file" id="picker" accept="image/*" hidden>
+
+<script>
+/* =====================================================
+   ✏️  CUSTOMIZE EVERYTHING HERE
+   ===================================================== */
+const CONFIG = {
+  // Theme colors (change these to tweak the maroon / white look)
+  colors: { maroon:"#6d0f1f", maroonDark:"#4a0914", maroonLight:"#8c1c2f", white:"#ffffff" },
+
+  name: "Rada",                       // her name
+  from: "Arka",                     // your name (signature)
+
+  hero: {
+    tag: "A little something for you",
+    title1: "Happy Birthday,",           // line 1
+    sub: "I made this just for you. Scroll down, there's a surprise waiting.",
+    button: "Open your card ♥"
+  },
+
+  message: {
+    title: "A letter for you",
+    // Use blank lines for new paragraphs
+    text: `I just want you to know how special you are to me.
+
+Thank you for every date, every late-night talk, and every moment that made my days better.
+
+I hope this year brings you everything you deserve and more.`
+  },
+
+  gallery: {
+    title: "Our favorite moments",
+    // src: path to image (e.g. "photos/1.jpg"). Leave "" to tap-to-upload a photo.
+    photos: [
+      { src: "photos/3.jpeg", caption: "Us ♥" },
+      { src: "photos/2.jpeg", caption: "My favorite picture" },
+      { src: "photos/1.jpeg", caption: "Best day ever" }
+      // add more: { src:"photos/4.jpg", caption:"..." },
+    ]
+  },
+
+  reasons: {
+    title: "Why I love you soo muchh",
+    list: [
+      { t: "Your smile",   d: "It can fix my worst day in a second." },
+      { t: "Your heart",   d: "You care deeply, when you explained my allergy complication. It means a lot to me." },
+      { t: "Your laugh",   d: "My favorite sound in the world." }
+      // add more reasons here
+    ]
+  },
+
+  proposal: {
+    tag: "One more thing...",
+    title: "Will you be my girlfriend?",
+    sub: "Choose wisely 😉 (just for the formality plz)",
+    yes: "Yes 💖",
+    no: "No",
+    // Messages shown each time "No" is pressed (cycles, last one repeats)
+    noMessages: ["Please say yes 🥺", "Please say yes... pretty please? 🥹", "Please say yes 💔"],
+    yesTitle: "She said YES! 🎉",
+    yesSub: "You just made me the happiest person alive. I love you. ♥"
+  },
+
+  footer: "Made with love ♥"
+};
+
+/* =====================================================
+   ⚙️  APP LOGIC (no need to edit below)
+   ===================================================== */
+const $ = id => document.getElementById(id);
+const C = CONFIG;
+
+// colors
+const r = document.documentElement.style;
+r.setProperty("--maroon", C.colors.maroon);
+r.setProperty("--maroon-dark", C.colors.maroonDark);
+r.setProperty("--maroon-light", C.colors.maroonLight);
+r.setProperty("--white", C.colors.white);
+
+// hero
+document.title = `Happy Birthday ${C.name} 🎂`;
+$("heroTag").textContent = C.hero.tag;
+$("heroTitle").innerHTML = `${C.hero.title1}<em>${C.name}</em>`;
+$("heroSub").textContent = C.hero.sub;
+$("openBtn").textContent = C.hero.button;
+
+// message
+$("msgTitle").textContent = C.message.title;
+$("letter").innerHTML =
+  C.message.text.split(/\n\s*\n/).map(p => `<p>${p.trim()}</p>`).join("") +
+  `<p class="sign">With love, ${C.from}</p>`;
+
+// gallery (click a photo to replace it with one from your device)
+$("galTitle").textContent = C.gallery.title;
+let activeImg = null;
+C.gallery.photos.forEach(p => {
+  const d = document.createElement("div");
+  d.className = "photo";
+  d.innerHTML = `<div class="frame">${p.src ? `<img src="${p.src}" alt="${p.caption}">` : "📷 Tap to add photo"}</div><div class="cap">${p.caption}</div>`;
+  d.querySelector(".frame").onclick = () => { activeImg = d.querySelector(".frame"); $("picker").click(); };
+  $("gallery").appendChild(d);
+});
+$("picker").onchange = e => {
+  const f = e.target.files[0];
+  if (!f || !activeImg) return;
+  const url = URL.createObjectURL(f);
+  activeImg.innerHTML = `<img src="${url}" alt="photo">`;
+  e.target.value = "";
+};
+
+// reasons (fade in on scroll)
+$("reasonTitle").textContent = C.reasons.title;
+C.reasons.list.forEach(x => {
+  const d = document.createElement("div");
+  d.className = "reason";
+  d.innerHTML = `<b>${x.t}</b><span>${x.d}</span>`;
+  $("reasons").appendChild(d);
+});
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("show")), {threshold:.3});
+document.querySelectorAll(".reason").forEach(el => io.observe(el));
+
+// proposal
+const P = C.proposal;
+$("askTag").textContent = P.tag;
+$("askTitle").textContent = P.title;
+$("askSub").textContent = P.sub;
+$("yesBtn").textContent = P.yes;
+$("noBtn").textContent = P.no;
+$("yesTitle").textContent = P.yesTitle;
+$("yesSub").textContent = P.yesSub;
+$("footer").textContent = C.footer;
+
+let noCount = 0;
+$("noBtn").onclick = () => {
+  $("noMsg").textContent = P.noMessages[Math.min(noCount, P.noMessages.length - 1)];
+  noCount++;
+  // "Yes" grows a little each time "No" is pressed
+  $("yesBtn").style.transform = `scale(${Math.min(1 + noCount * 0.15, 2)})`;
+};
+
+$("yesBtn").onclick = () => {
+  $("ask").style.display = "none";
+  $("result").style.display = "block";
+  for (let i = 0; i < 60; i++) setTimeout(spawnHeart, i * 80);
+  setInterval(spawnHeart, 400);
+};
+
+function spawnHeart(){
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = ["♥","💖","🤍","🌹"][Math.floor(Math.random()*4)];
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (16 + Math.random()*26) + "px";
+  h.style.animationDuration = (4 + Math.random()*4) + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 8500);
+}
+</script>
+</body>
+</html>
